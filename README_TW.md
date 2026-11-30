@@ -32,6 +32,17 @@
 
 > [想出現在這裡？](mailto:support@sub2api.org)
 
+<details open>
+<summary>點選摺疊</summary>
+
+<p align="center"><a href="https://wandapi.com/go/sub2api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/partners/banners/wandapi-cn-dark.svg"><img src="assets/partners/banners/wandapi-cn.svg" alt="WandAPI" width="100%"></picture></a></p>
+
+**[WandAPI](https://wandapi.com/go/sub2api)** —— 由該專案核心貢獻者打造的企業級穩定 AI 大模型 API 閘道器。一個 API Key 即可呼叫 Claude、GPT、Gemini 等主流模型，原生相容 OpenAI 與 Anthropic 協議，Claude Code、Codex 及現有 SDK 只需修改 Base URL 即可接入。按延遲與上游健康度即時路由，毫秒級自動故障切換，請求不掉線；服務可用性達 99.99%。按量計費，每次請求的 token 與費用明細清晰可查。
+
+**免費試用額度**：通過[專屬連結](https://wandapi.com/go/sub2api)註冊，即可領取免費試用額度。
+
+---
+
 <table>
 
 <tr>
@@ -55,18 +66,13 @@
 </tr>
 
 <tr>
-<td width="180"><a href="https://aigocode.com/invite/SUB2API"><img src="assets/partners/logos/aigocode.png" alt="AIGoCode" width="150"></a></td>
-<td>感謝 AIGoCode 贊助了本專案！AIGoCode 是一站式整合 Claude Code、Codex 以及最新 Gemini 模型的綜合平臺，為您提供穩定、高效、高價效比的 AI 程式設計服務。平臺提供靈活的訂閱方案，零封號風險，免 VPN 直連，響應極速。AIGoCode 為 sub2api 使用者準備了專屬福利：通過<a href="https://aigocode.com/invite/SUB2API">此連結</a>註冊，首次充值可額外獲得 10% 贈送額度！</td>
+<td width="180"><a href="https://api.aigocode.dev/invite/SUB2API"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/partners/logos/aigocode-dark.png"><img src="assets/partners/logos/aigocode.png" alt="AIGoCode" width="150"></picture></a></td>
+<td>感謝 AIGoCode 贊助了本專案！訂閱制 AI 程式設計平臺，不只按token 算錢。一個帳號包月暢用 Claude Code、Codex、Gemini，國內直連、響應快。通過<a href="https://api.aigocode.dev/invite/SUB2API">此連結</a>訂閱額外送 10% 額度！</td>
 </tr>
 
 <tr>
 <td width="180"><a href="https://codex-everywhere.com"><img src="assets/partners/logos/codex-everywhere.jpg" alt="CodexEverywhere" width="150"></a></td>
 <td>Real GPT-5.6 series at 3% of OpenAI pricing — <a href="https://codex-everywhere.com">CodexEverywhere</a> is democratizing access to frontier models for developers worldwide. We believe in transparency and honesty, with model quality verified by active community oversight for months. USD and crypto friendly. Start with a free $20 trial at <a href="https://codex-everywhere.com">codex-everywhere.com</a>.</td>
-</tr>
-
-<tr>
-<td width="180"><a href="https://shop.bmoplus.com/?utm_source=github"><img src="assets/partners/logos/bmoplus.jpg" alt="bmoplus" width="150"></a></td>
-<td>感謝 BmoPlus 贊助了本專案！BmoPlus 是一家專為AI訂閱重度使用者打造的可靠 AI 帳號代充服務商，提供穩定的 ChatGPT Plus / ChatGPT Pro(全程質保) / Claude Pro / Super Grok / Gemini Pro 的官方代充&成品帳號。 通過<a href="https://shop.bmoplus.com/?utm_source=github">BmoPlus AI成品號專賣/代充</a>註冊下單的使用者，可享GPT 官網訂閱一折 的震撼價格！</td>
 </tr>
 
 <tr>
@@ -100,18 +106,6 @@
 </tr>
 
 <tr>
-<td width="180"><a href="https://www.proxy4free.com/?keyword=4yjqecpc"><img src="assets/partners/logos/proxy4free.png" alt="proxy4free" width="150"></a></td>
-<td>感謝 Proxy4Free 贊助本專案！Proxy4Free 是面向開發者和 AI 應用的資料代理服務商，提供住宅代理、靜態住宅代理、ISP 代理及資料中心代理等多種代理解決方案，適用於 Web Scraping、Browser Automation、AI Agent 等場景。支援全球 IP 資源、穩定連線與靈活切換，幫助開發者提升資料採整合功率，降低 IP 封禁風險。通過<a href="https://www.proxy4free.com/?keyword=4yjqecpc">此連結註冊</a>即可開始體驗，輕鬆構建更穩定、高效的自動化工作流。
-</td>
-</tr>
-
-<tr>
-<td width="180"><a href="http://aimzoon.com"><img src="assets/partners/logos/aimzoon.jpg" alt="aimzoon" width="150"></a></td>
-<td>感謝 Aimzoon 對本專案的贊助！ <a href="http://aimzoon.com">Aimzoon</a> 提供穩定、高價效比的 AI API 接入服務，支援開發者將常用 AI 服務快速接入 Codex、Claude Code、Gemini CLI 等程式設計工具。無需複雜配置，更快接入，更穩呼叫，更省成本。codex倍率優惠，特價倍率等促銷不斷，註冊即送免費體驗額度，讓 AI 程式設計真正進入日常工作流。<a href="http://aimzoon.com">點選這裡</a>註冊體驗！
-</td>
-</tr>
-
-<tr>
 <td width="180"><a href="https://nagora.ai/"><img src="assets/partners/logos/nagora.png" alt="Nagora" width="150"></a></td>
 <td><a href="https://nagora.ai/">Nagora</a> 是專為開發者和團隊打造的多模型 AI API 閘道器。通過一個帳戶和一枚 API Key，即可統一呼叫 26+ 款主流文本與影像模型，相容 OpenAI、Anthropic 與 Gemini 協議，並可無縫接入 Claude Code、Codex、Gemini CLI 等開發工具。平臺提供智慧路由、自動故障轉移、透明計費與統一帳單，同時支援預算、限速、併發控制，讓個人開發、團隊協作和生產環境中的 AI 呼叫更穩定、更可控。無需改造現有應用，只需替換 Base URL 與 API Key，最快 1 分鐘即可完成接入。</td>
 </tr>
@@ -124,11 +118,6 @@
 <tr>
 <td width="180"><a href="https://api.fenno.ai/s/dC4k"><img src="assets/partners/logos/fennoai.jpg" alt="FennoAI" width="150"></a></td>
 <td>感謝 FennoAI 贊助本專案！FennoAI 是一家面向企業研發團隊和開發者的高穩定、高效能 API 中轉服務商，相容 OpenAI 與 Anthropic 協議，可無縫接入 Codex、Claude Code、OpenCode 等主流 AI 程式設計工具。平臺具備企業級穩定性，可支撐千億 Token/日的呼叫規模，並支援境內外主體公對公結算及開票，滿足企業級研發與採購需求。作為 Sub2API 使用者專屬福利，通過<a href="https://api.fenno.ai/s/dC4k">專屬連結</a>購買訂閱，僅需 1.99 美元即可獲得價值 50 美元的 Coding Plan 額度。同時支援邀請獎勵，邀請好友購買最高可獲得 20% 返佣，邀請越多，獎勵越高。</td>
-</tr>
-
-<tr>
-<td width="180"><a href="https://lanox.ai/?c=6"><img src="assets/partners/logos/lanox.jpg" alt="LanoX AI" width="150"></a></td>
-<td>感謝 LanoX AI 對本專案的贊助！<a href="https://lanox.ai/?c=6">LanoX AI</a> 為開發者、團隊與企業提供穩定、高價效比的全球模型接入服務。 🎁 新使用者福利 — 免費領取 百萬 Token ,更有500+ 免費模型 — 低成本測試、驗證、部署更輕鬆 🧠 全球主流模型 — GPT · Claude · Gemini · Qwen · Grok... 🎬 多模態創作 — Seedance 2.0 · GPT Image · Gemini Nano Banana 🛡️ 企業級穩定服務 — 高可用💎原生能力輸出💎不降智💎不混模💎呼叫與計費透明💎 💰 更低呼叫成本 — 頂級模型低至官方價 1 折起，檔案清晰、接入簡單、支援開票與企業批次呼叫 🏢 企業優選 — 適用於 AI 產品、Agent、內容平臺、研發團隊批次呼叫</td>
 </tr>
 
 <tr>
@@ -147,16 +136,6 @@
 </tr>
 
 <tr>
-<td width="180"><a href="https://www.duckip.cn/?keyword=cu7oog6y"><img src="assets/partners/logos/duckip.png" alt="DuckIP" width="150"></a></td>
-<td><a href="https://www.duckip.cn/?keyword=cu7oog6y">DuckIP</a> - 9000 萬+ 全球住宅網路資源，覆蓋 195+ 國家和地區，支援輪換和粘性會話，適用於公共資料採集、RAG 更新、模型評估和多區域資料工作負載。🟢住宅代理 - 8 折優惠；🟢靜態住宅代理 - ¥50.00/IP 起；🟢無限住宅代理 - ¥19.8/小時 起。✅免費領取 500M 試用流量。</td>
-</tr>
-
-<tr>
-<td width="180"><a href="https://go.apimart.ai/gh-sub2api"><img src="assets/partners/logos/apimart.jpg" alt="APIMart" width="150"></a></td>
-<td>感謝 APIMart 贊助了本專案！<a href="https://go.apimart.ai/gh-sub2api">APIMart</a> 是專注於 AI 圖片/影片生成的低價 API 平臺，GPT-Image-2 低至 $0.006/張，1 美元可生成 160+ 張圖片。圖片、影片一套非同步 API 通吃：提交任務獲取 ID，通過輪詢或回撥獲取結果；批次生成上萬張圖片也不會超時，切換模型無需修改程式碼。按量付費、無月費，通過<a href="https://go.apimart.ai/gh-sub2api">此註冊連結</a>註冊即可開始使用。</td>
-</tr>
-
-<tr>
 <td width="180"><a href="https://www.axisnow.io/"><img src="assets/partners/logos/axisnow.jpg" alt="AxisNow" width="150"></a></td>
 <td>感謝 AxisNow 贊助了本專案！<a href="https://www.axisnow.io/">AxisNow</a> 保護並加速網站與 API，兼顧中國大陸及全球的訪問體驗，並通過客戶端 SDK，將加速與安全能力延伸至原生/移動 App — <strong>自建私有部署 CDN</strong>｜<strong>訂閱式高防 CDN</strong>｜<strong>自主可控、靈活組合的 CDN 網路</strong>。</td>
 </tr>
@@ -171,7 +150,49 @@
 <td>ColaProxy 提供專為網頁抓取、自動化和多帳號管理打造的高質量住宅代理。免費試用，流量永不過期，價格低至 $0.3/GB，支援無限併發連線和智慧 IP 輪換，帶來更流暢、更穩定的代理體驗。使用優惠碼 COLA10 立享 9 折優惠，立即開始使用可靠的住宅代理擴充套件您的專案。<a href="https://colaproxy.com/?utm_source=sub2api&utm_medium=sub2api&ref=sub2api">立即開始使用 ColaProxy</a></td>
 </tr>
 
+<tr>
+<td width="180"><a href="https://modelflare.dev/zh/sign-up?utm_source=github&utm_campaign=sub2api"><img src="assets/partners/logos/modelflare.png" alt="Modelflare" width="150"></a></td>
+<td>Modelflare：滿血穩定不摻水，低成本享受全球 SOTA 模型。站點由美國 LLC 主體 Havenbyte LLC 運營，支援 GPT、Claude、Gemini、Grok 等主流模型和常用相容協議，還支援 40 多種圖片和影片模型。快取補償是一大亮點：部分 OpenAI 價格優先、穩定和高階分組提供每日 65%、75%、85% 的快取命中率保障，符合條件的請求沒達到目標的，平臺補償差額，結算後可在用量看板檢視。特惠活動：單筆充值 US$20 即可解鎖 0.015 倍價格倍率的 GPT 特惠分組，單筆充值 US$50 即可解鎖 0.03 倍價格倍率的 Claude 特惠分組。通過<a href="https://modelflare.dev/zh/sign-up?utm_source=github&utm_campaign=sub2api">專屬連結</a>註冊即可參與</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://x.com/chenju_ai"><img src="assets/partners/logos/chenju_ai.png" alt="Chenju" width="150"></a></td>
+<td>感謝 <a href="https://x.com/chenju_ai">陳局</a> 贊助了本專案！這大概是本欄唯一一個不讓你註冊的廣告位。好的開源專案值得被付費，陳局來隨個份子，敬作者一杯。X 上找 <a href="https://x.com/chenju_ai">陳局</a>，聊中轉、聊上游、吹吹水。</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://t.me/AACC8888888"><img src="assets/partners/logos/ooko.ai.png" alt="ooko.ai" width="150"></a></td>
+<td>🔑 高價收 AI 帳號｜Gemini · Claude · GPT｜大小號通收，各種渠道都要｜支援按量跑付｜尋一手大廠資源，我上 KEY 。<br>微信：Liuyou-zawd｜TG：<a href="https://t.me/AACC8888888">AACC8888888</a></td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://niuproxy.com/?utm_source=sub2api&utm_medium=sub2api&ref=sub2api"><img src="assets/partners/logos/NiuProxy.jpg" alt="NiuProxy" width="150"></a></td>
+<td><a href="https://niuproxy.com/?utm_source=sub2api&utm_medium=sub2api&ref=sub2api">NiuProxy</a> 為網頁抓取、AI 智慧體、自動化和資料採集提供高價效比的全球代理解決方案。住宅代理低至 $0.35/GB，覆蓋 190+ 個國家和地區，套餐靈活，支援 HTTP(S)/SOCKS5 協議。<br>🎁 使用優惠碼 PAY2 充值立享 9 折優惠！</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://soleapi.com/r/sub2api"><img src="assets/partners/logos/soleapi.png" alt="SoleAPI" width="150"></a></td>
+<td>感謝 <a href="https://soleapi.com/r/sub2api">SoleAPI</a> 對本專案的支援！SoleAPI 是面向開發者與企業的 AI 模型閘道器：一個 API Key 即可呼叫 Claude、GPT、Gemini 等 30+ 主流模型。原生相容 OpenAI 與 Anthropic 協議，Claude Code、Codex、Cursor 及現有 SDK 只需修改 Base URL 即可接入。請求按延遲與上游健康度即時路由，毫秒級自動切換至備用通道，服務可用性達 99.99%，並提供 7×24 小時技術支援。所有呼叫統一帳單結算，每次請求的 token 與費用明細隨時可查。通過本專案的<a href="https://soleapi.com/r/sub2api">推薦連結</a>註冊即可獲得免費試用額度，邀請好友充值還可持續獲得返現！</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://api.muteki.site/register?aff=Sub2"><img src="assets/partners/logos/marucode.jpg" alt="MaruCode" width="150"></a></td>
+<td><a href="https://api.muteki.site/register?aff=Sub2">MaruCode</a> ——偶爾做做慈善的小破站 API，站內 🍟每週星期四 會做 限時倍率活動 ，目前已運營半年有餘，大群3K人，主打穩定、歡迎高校、企業等合作，感謝🙇，目前已經營半年有餘，自營號池，不搞充值營銷套路，主要提供 Codex（GPT 6.2 Astra）、Claude Code(Claude Opus 5.5)、GPT Image 2.6 等主流模型，支援 WebSocket 協議，明碼標價(Codex 0.3x, CC 1.7x)，透明匯率(1:1)</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://massivetokens.com/signup?ref=SUB2API"><img src="assets/partners/logos/massivetokens.jpg" alt="Massive Tokens" width="150"></a></td>
+<td><a href="https://massivetokens.com/signup?ref=SUB2API">Massive Tokens</a> 以批發價向企業和大用量開發者提供 Claude API。提供標準的 Anthropic Messages API，Claude Code、Sub2API、LiteLLM、One API 無需改程式碼即可接入。使用邀請碼 SUB2API 註冊，每次呼叫立減 5%；註冊後加入 Telegram 群 @massivetokens (<a href="https://t.me/massivetokens">https://t.me/massivetokens</a>)，向管理員申請 $10 額度。</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://www.dataeyes.vip/?promoter_code=9dkfv2r3"><img src="assets/partners/logos/DataEyesAI.png" alt="DataEyesAI" width="150"></a></td>
+<td><a href="https://www.dataeyes.vip/?promoter_code=9dkfv2r3">DataEyesAI</a> 是面向開發者與企業的一站式 AI API 服務平臺，通過統一介面接入 OpenAI、Claude、Gemini 等主流模型，覆蓋 AI 程式設計及文本、影像、音訊、影片生成。支援 Claude Code、Codex 等主流 AI 程式設計工具，提供按量付費、即時用量與成本監控，以及 7×24 小時技術支援，讓模型接入更便捷、開發成本更可控。新使用者通過<a href="https://www.dataeyes.vip/?promoter_code=9dkfv2r3">此連結</a>註冊，可領取使用額度，從程式碼開發到多模態創作，一站開啟 AI 應用之旅！</td>
+</tr>
+
 </table>
+
+</details>
 
 ## 專案概述
 
@@ -380,8 +401,10 @@ JWT_SECRET=your_jwt_secret_here
 TOTP_ENCRYPTION_KEY=your_totp_key_here
 
 # 可選：管理員帳號
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=your_admin_password
+# 留空則首次啟動時自動生成隨機郵箱（登入使用者名稱）和密碼，並輸出到日誌。
+# 請勿使用 admin@example.com 這類可被猜中的值，它們是暴力破解的目標。
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
 
 # 可選：自定義埠
 SERVER_PORT=8080
@@ -442,9 +465,9 @@ docker compose -f docker-compose.local.yml logs -f sub2api
 
 在瀏覽器中開啟 `http://你的伺服器IP:8080`
 
-如果管理員密碼是自動生成的，在日誌中查詢：
+如果管理員郵箱（登入使用者名稱）或密碼是自動生成的，在日誌中查詢：
 ```bash
-docker compose -f docker-compose.local.yml logs sub2api | grep "admin password"
+docker compose -f docker-compose.local.yml logs sub2api | grep "Generated admin"
 ```
 
 #### 升級
@@ -724,11 +747,17 @@ go generate ./cmd/server
 
 ## OpenAI 圖片模型
 
-支援 `gpt-image-2.5-flare`、`gpt-image-2.5-sunburst` 及其 `2026-09-08` 日期快照，可通過 `/v1/images/generations`、`/v1/images/edits` 呼叫。`quality` 支援 `xhigh`、`max`、`auto`，合法自定義尺寸和圖片 usage 明細保持透傳。
+支援 `gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`，以及 `gpt-image-2.5-flare`、`gpt-image-2.5-sunburst` 和 2.5 的 `2026-09-08` 日期快照，可通過 `/v1/images/generations`、`/v1/images/edits` 呼叫。保留顯式 `complexity`（`low` / `medium` / `high`）；省略時不注入預設值。`quality`、自定義尺寸和圖片 usage 明細保持透傳。
 
-OAuth / Setup Token 圖片請求使用 Responses 主控模型呼叫 `image_generation` 工具，預設主控為 `gpt-5.6-luna`。可設定 `SUB2API_IMAGES_MAIN_MODEL` 切換為帳號支援的文本模型；Docker Compose 使用者修改 `.env` 後執行 `docker compose up -d` 重建容器。該配置不會替換所選圖片模型，也不會覆蓋 `/v1/responses` 請求中已經提供的文本主控模型。
+OAuth / Setup Token 的 1.5、2、2.5 和 2.6 圖片請求使用 Codex 原生 Images 端點。舊模型遇到端點 404 / 405 時仍可回退到 Responses；2.6 不回退，避免橋接層忽略圖片模型或注入不支援的 `complexity`。其餘模型繼續通過 Responses 的 `image_generation` 工具呼叫，預設文本主控為 `gpt-5.6-luna`，可設定 `SUB2API_IMAGES_MAIN_MODEL` 切換。該配置僅影響 Responses 橋接。
 
-升級後，無模型限制的帳號自動支援新模型。已有顯式帳號對映或分組白名單需要加入兩個 2.5 模型（日期快照按需加入）；升級不會自動擴大管理員設定的模型許可權。新模型內建價格包含官方文本輸入、圖片輸入和圖片輸出 token 費率，遠端價格表尚未更新時使用內建 2.5 價格；實際按次或按 token 計費仍由既有分組/渠道配置決定。
+原生端點保留 JSON / multipart 編輯的 `markup`（圖片 URL 或上傳檔案）、GIF 幀引數及 SVG author 引數；`response_format=url` 使用上游實際輸出格式的 MIME。GIF / SVG 可用性和引數生效情況由上游帳號許可權及端點決定，轉發支援不代表上游一定輸出該格式。若編輯端點對流式請求返回完整 JSON，閘道器會轉換為完成事件並保留 usage。
+
+`output_format` / `output_compression` 透傳不保證上游按指定格式輸出。Codex 原生端點可能以 4xx 拒絕某種格式，也可能返回 HTTP 200、`output_format: "png"` 和 PNG 內容，即使請求的是 `jpeg` 或 `svg`；`gpt-image-2.5-flare` 的 JPEG 請求也已報告出現相同情況。客戶端儲存或交付圖片前，應將返回的 `output_format`（包括圖片項中的該欄位，如有）與請求比較，並核驗實際圖片格式；副檔名和 MIME 應匹配實際輸出。
+
+上游已返回圖片的成功響應仍保留其狀態、內容和 usage。格式不匹配不代表沒有產生用量或費用；自動重試可能再次生成並計費。
+
+升級後，無模型限制的帳號自動支援新模型。已有顯式帳號對映或分組白名單需要主動加入兩個 2.6 模型；升級不會擴大已儲存的模型許可權。2.6 內建官方文本輸入、圖片輸入、快取及圖片輸出 token 費率，遠端價格表缺失或動態價格服務不可用時仍可兜底；實際按張或按 token 計費繼續由既有分組/渠道配置決定。無需資料庫遷移或新增環境變數。
 
 ## 簡易模式
 
@@ -740,6 +769,31 @@ OAuth / Setup Token 圖片請求使用 Responses 主控模型呼叫 `image_gener
 - 可選金鑰視窗：設定 `SIMPLE_MODE_KEY_RATE_LIMIT_ENABLED=true` 後，按每個 API Key 配置的 5 小時、1 天、7 天消費視窗進行限制，預設值為 `false`；啟用後仍跳過餘額和訂閱扣費。
 - 視窗限制以資料庫為準，只記錄 API Key 視窗用量。它在請求完成後記帳，併發中的請求可能以各自最終費用超過視窗上限。啟用前的歷史用量不會自動補算。
 - 安全注意事項：生產環境需同時設定 `SIMPLE_MODE_CONFIRM=true` 才允許啟動
+
+---
+
+## TypeSafe / Jev 使用說明
+
+Sub2API 支援使用 TypeSafe API Key 帳戶，通過 Jev 原生、非流式的 System One 協議呼叫模型。
+
+- 平臺：`typesafe`；帳號型別：API Key
+- 預設上游：`https://api.typesafe.ai`
+- 對外端點：`POST /v1/systemone`
+- 模型：`jev-latest`，TypeSafe 分組的 `/v1/models` 也會返回該模型
+- 問題型別：`noul`、`choice`、`score`
+
+請求和成功響應保持 System One 原生 JSON 結構。該端點不相容 Chat Completions、Responses、Anthropic Messages 或流式客戶端。
+
+問題校驗遵循 TypeSafe OpenAPI 的線上協議 schema（SDK v0.5.7 也使用該 schema）。所有問題的 `instructions` 都可以省略或為 `null`。Noul 的 `criteria` 可以省略或為 `null`，其中 `true`/`false` 的描述和 Choice 描述支援字串、物件、陣列或 `null`。Score 的 `criteria` 必須是至少包含一檔描述的陣列，每檔支援字串、物件或陣列；單檔也合法。SDK 的整數鍵 Score 對映會由 SDK 在傳送前轉換為陣列。
+
+```bash
+curl https://your-sub2api.example.com/v1/systemone \
+  -H 'Authorization: Bearer sk-your-sub2api-key' \
+  -H 'Content-Type: application/json' \
+  --data '{"model":"jev-latest","state":"待評估文本","questions":{"safety":{"type":"noul","instructions":"評估文本是否不安全"}}}'
+```
+
+`jev-latest` 內建價格為輸入 `$0.042/百萬 tokens`、輸出 `$0`，渠道定價可以覆蓋。憑據、欠費、許可權、限流、過載、服務端和網路錯誤（`401`、`402`、`403`、`429`、`529`、`5xx`、傳輸錯誤）沿用現有帳號錯誤策略（含自定義錯誤碼與臨時不可排程規則）並切換帳號；請求錯誤（`400`、`413`、`422`）不會切換帳號重試，也不會改變帳號狀態。TypeSafe 分組（以及路由到 TypeSafe 的 Composite 請求）呼叫 Messages、Chat Completions、Responses、count_tokens 時返回 `404`。
 
 ---
 

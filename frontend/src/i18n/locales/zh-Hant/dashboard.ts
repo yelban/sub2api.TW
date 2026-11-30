@@ -168,10 +168,10 @@ export default {
       openai: {
         description: '將以下配置檔案新增到 Codex CLI 配置目錄中。',
         authModeTitle: 'Codex 認證模式',
-        authModeDescription: '相容模式保留舊版 Codex 配置；API Key Mode 用於授權客戶端圖片執行器。',
+        authModeDescription: '配置預設啟用即時聯網搜尋；API Key 模式支援 Codex 原生生圖，舊版客戶端可選擇相容模式。',
         authModeLegacy: '相容模式',
-        authModeApiKey: 'API Key Mode',
-        authModeApiKeyRestartNotice: '儲存此配置後，必須完全退出並重啟 Codex Desktop 或 CLI，然後新建 task，讓客戶端重新構建工具登錄檔。',
+        authModeApiKey: 'API Key 模式（推薦）',
+        authModeApiKeyRestartNotice: '此配置包含 API 金鑰，請勿共享或提交到倉庫。儲存後新建會話驗證；若配置未載入，再重啟 Codex。生圖仍需分組許可權、可用餘額和上游支援。',
         configTomlHint: '請確保以下內容位於 config.toml 檔案的開頭部分',
         note: '請確保配置目錄存在。macOS/Linux 使用者可執行 mkdir -p ~/.codex 建立目錄。',
         noteWindows:
@@ -183,7 +183,12 @@ export default {
         codexCli: 'Codex CLI',
         codexCliWs: 'Codex CLI (WebSocket)',
         grokCli: 'Grok CLI',
+        systemOne: 'System One',
         opencode: 'OpenCode'
+      },
+      typesafe: {
+        description: '通過 TypeSafe 原生 System One 端點呼叫 Jev。',
+        note: 'System One 不支援流式請求，也不相容 Chat Completions、Responses、Claude Code 或 Codex 客戶端。'
       },
       antigravity: {
         description: '為 Antigravity 分組配置 API 訪問。請根據您使用的客戶端選擇對應的配置方式。',
@@ -223,29 +228,33 @@ export default {
       deepseek: {
         description: '通過當前 DeepSeek 分組配置 Claude Code、Codex 或 OpenCode。',
         codexDescription: '使用 API Key 配置 Codex，並通過當前 DeepSeek 分組傳送請求。',
-        codexConfigTomlHint: '下載下方模型目錄，將兩個檔案儲存到 Codex 配置目錄後重啟 Codex。',
+        codexConfigTomlHint: '儲存 config.toml 後重啟 Codex，客戶端會載入遠端目錄。使用本地檔案模式時，還需下載目錄並儲存到配置中的路徑。',
         codexNote: '啟動 Codex 前先匯出 SUB2API_API_KEY。下載的目錄只包含模型後設資料，不包含 API Key。'
       },
       minimax: {
         description: '通過當前 MiniMax 分組配置 Claude Code、Codex 或 OpenCode。',
         codexDescription: '使用 API Key 配置 Codex，並通過當前 MiniMax 分組傳送請求。',
-        codexConfigTomlHint: '下載下方模型目錄，將兩個檔案儲存到 Codex 配置目錄後重啟 Codex。',
+        codexConfigTomlHint: '儲存 config.toml 後重啟 Codex，客戶端會載入遠端目錄。使用本地檔案模式時，還需下載目錄並儲存到配置中的路徑。',
         codexNote: '啟動 Codex 前先匯出 SUB2API_API_KEY。下載的目錄只包含模型後設資料，不包含 API Key。'
       },
       composite: {
         description: '通過當前 Composite 路由分組配置受支援的客戶端。',
         codexDescription: '使用 API Key 和當前 Composite 分組的完整模型目錄配置 Codex。',
-        codexConfigTomlHint: '下載下方模型目錄，將兩個檔案儲存到 Codex 配置目錄後重啟 Codex。',
+        codexConfigTomlHint: '儲存 config.toml 後重啟 Codex，客戶端會載入遠端目錄。使用本地檔案模式時，還需下載目錄並儲存到配置中的路徑。',
         codexNote: '啟動 Codex 前先匯出 SUB2API_API_KEY；分組會根據目錄中選中的模型路由請求。'
       },
       routedCodex: {
         description: '使用當前路由分組的完整模型目錄配置 Codex。',
-        configTomlHint: '下載下方模型目錄，將兩個檔案儲存到 Codex 配置目錄後重啟 Codex。',
+        configTomlHint: '儲存 config.toml 後重啟 Codex，客戶端會載入遠端目錄。使用本地檔案模式時，還需下載目錄並儲存到配置中的路徑。',
         note: '啟動 Codex 前先匯出 SUB2API_API_KEY。下載的目錄只包含模型後設資料，不包含 API Key。'
       },
       codexModelCatalog: {
+        mode: '目錄來源',
+        remote: '遠端目錄（Codex 0.156.0+）',
+        local: '本地檔案（舊版客戶端）',
+        oversized: '完整目錄超過遠端載入的 1 MiB 限制，已改為本地檔案。請下載目錄並儲存到配置中的路徑。',
         title: 'Codex 模型目錄',
-        description: '使用當前 API Key 獲取目錄，並儲存到 config.toml 引用的路徑。',
+        description: 'Codex 會使用配置中的認證資訊載入並重新整理遠端目錄。使用本地檔案模式時，請在下方獲取目錄並儲存到配置中的路徑。',
         fetch: '獲取目錄',
         retry: '重試',
         download: '下載目錄',
@@ -368,6 +377,7 @@ export default {
     model: '模型',
     requestedModel: '請求',
     upstreamModel: '上游',
+    responseModel: '實際響應模型',
 	  sentUpstreamModel: '發往上游',
 	  upstreamResponseModel: '上游響應',
 	  upstreamModelMismatch: '上游響應模型不一致',
@@ -391,6 +401,8 @@ export default {
     latency: '延遲',
     latencyFirstToken: '首字',
     latencyDuration: '總耗時',
+    outputTps: '輸出 TPS',
+    outputTpsHint: '輸出 Token ÷ 總耗時（包含首字等待），單位 tok/s。輸出 Token 可能包含推理 Token。',
     time: '時間',
     ws: 'WS',
     stream: '流式',
@@ -448,6 +460,7 @@ export default {
     noDataToExport: '沒有可匯出的資料',
     exportSuccess: '使用資料匯出成功',
     exportFailed: '使用資料匯出失敗',
+    exportRateLimited: '請求過於頻繁，{seconds} 秒後自動繼續匯出',
     exportExcelSuccess: '使用資料匯出成功（Excel格式）',
     exportExcelFailed: '使用資料匯出失敗',
     imageUnit: '張',
@@ -632,6 +645,7 @@ export default {
       cacheWritePrice: '快取寫入',
       cacheWrite5mPrice: '快取寫入（5m）',
       cacheWrite1hPrice: '快取寫入（1h）',
+      cacheWrite12hPrice: '快取寫入（12h）',
       cacheReadPrice: '快取讀取',
       imageInputPrice: '圖片輸入',
       imageOutputPrice: '圖片輸出',
@@ -671,6 +685,7 @@ export default {
     },
     table: {
       model: '模型',
+      copyModelId: '複製模型 ID {model}',
       input: '輸入',
       output: '輸出',
       cache: '快取',

@@ -978,6 +978,7 @@ export default {
         deepseek: 'DeepSeek',
         minimax: 'MiniMax',
         opencode_go: 'OpenCode',
+        typesafe: 'TypeSafe / Jev',
         composite: 'Composite',
       },
       saving: '儲存中...',
@@ -1005,6 +1006,12 @@ export default {
         privacySetOnly: '僅允許隱私保護已設定的帳號',
         privacySetOnlyEnabled: '已啟用 — Privacy 未設定的帳號將被排除',
         disabled: '未啟用'
+      },
+      i18nField: {
+        default: '預設',
+        add: '新增 {language} 版',
+        edit: '編輯 {language} 版',
+        placeholder: '{language} 版，留空則顯示預設內容'
       },
       enterGroupName: '請輸入分組名稱',
       optionalDescription: '可選描述',
@@ -1068,6 +1075,7 @@ export default {
         description: '配置圖片生成能力和圖片基礎單價，留空則使用預設價格',
         allowImageGeneration: '允許當前分組生圖',
         allowBatchImageGeneration: '允許當前分組批次生圖',
+        perImageBilling: '按張計費',
         independentMultiplier: '生圖倍率獨立',
         imageMultiplier: '生圖獨立倍率',
         batchDiscountMultiplier: '批次生圖折扣倍率',
@@ -1263,6 +1271,8 @@ export default {
         title: 'OpenAI Fast 模式',
         force: '強制使用 Fast（priority）',
         hint: '開啟後，此分組的 OpenAI 請求會強制寫入 service_tier=priority；全域性 Fast/Flex 策略仍可過濾或攔截。儲存後新請求立即生效，已建立的 WebSocket 會話需重連。',
+        forceUltrafast: '強制使用 Ultra Fast（ultrafast）',
+        ultrafastHint: '對支援的模型強制使用 Ultra Fast（service_tier=ultrafast）。GPT-6.2 訂閱檔位按套餐補全：Pro 200 支援 Sol，Pro 500 支援 Sol 和 Astra；其他帳號使用其目錄明確提供的檔位。不可用時，若同時開啟強制 Fast 則使用 Fast，否則跟隨客戶端。6.2 Sol 和 Astra 在太平洋時間 2027 年 2 月 28 日及之前按標準價 3 倍計費，之後為 6 倍。GPT-6 Astra 和 GPT-6.1 Sol 為 6 倍。免費 Fast 不包含 Ultra Fast。',
         free: '免費 Fast',
         freeHint: '該分組的 Fast 請求仍使用 priority 檔位，但客戶實際費用按同一請求的 Standard 價格計算。'
       },

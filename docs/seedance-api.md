@@ -42,4 +42,4 @@ curl -X DELETE "$SUB2API_BASE_URL/api/v3/contents/generations/tasks/$TASK_ID" \
 - 不開放上游的任務列表介面，防止共享帳號的任務洩露給其他使用者。刪除遵循上游語義，不自動退款。
 - 非同步建立的上游錯誤不自動重試，以免重複建立付費任務。
 
-協議依據：[火山官方 Go SDK](https://github.com/volcengine/volcengine-go-sdk/blob/master/service/arkruntime/model/content_generation.go)、[建立任務文件](https://www.volcengine.com/docs/82379/1520757)、[查詢任務文件](https://www.volcengine.com/docs/82379/1521309)。
+協議依據：[火山官方 Go SDK](https://github.com/volcengine/volcengine-go-sdk/blob/master/service/arkruntime/model/content_generation.go)、[建立任務檔案](https://www.volcengine.com/docs/82379/1520757)、[查詢任務檔案](https://www.volcengine.com/docs/82379/1521309)。

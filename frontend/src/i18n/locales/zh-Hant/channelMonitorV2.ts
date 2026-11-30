@@ -95,6 +95,8 @@ export default {
       refreshTitle: '彙總頻率',
       refreshHint: '影響矩陣時間粒度與重新整理節奏',
       refreshAria: '彙總頻率',
+      selectPlatform: '選擇平臺',
+      addPlatform: '新增平臺',
       platformsTitle: '平臺與模型',
       platformsHint: '留空 = 展示全部真實模型名；填寫後僅名單內單獨成行，其餘歸入「其他」',
       modelsPlaceholder: '留空=全部真實模型；或填寫主流模型名單（其餘歸其他）',

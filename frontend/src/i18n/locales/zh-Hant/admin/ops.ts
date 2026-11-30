@@ -4,6 +4,8 @@ export default {
       description: '運維監控與排障',
       // Dashboard
       systemHealth: '系統健康',
+      outputTps: '單次輸出 TPS',
+      outputTpsSamples: '有效樣本：{count}',
       overview: '概覽',
       noSystemMetrics: '尚未收集系統指標。',
       collectedAt: '採集時間：',
@@ -360,6 +362,12 @@ export default {
           upstream_detail: '上游詳情',
           upstream_events: '上游事件'
         },
+        reportedHeaders: {
+          title: '身份上報請求頭',
+          hint: '本次請求轉發時實際發給上游的身份請求頭（由帳號「請求頭覆寫」中的變數生成），可拿去與上游逐層對帳。覆寫值裡混有固定文本時，固定文本以 … 代替、變數以「名稱=值」顯示，避免金鑰進入日誌。',
+          copy: '複製',
+          copied: '已複製'
+        },
         basicInfo: '基本資訊',
         platform: '平臺',
         model: '模型',
@@ -426,6 +434,7 @@ export default {
           kind: '型別',
           platform: '平臺',
           model: '模型',
+          account: '帳號',
           duration: '耗時',
           status: '狀態碼',
           requestId: '請求ID',
@@ -804,6 +813,7 @@ export default {
         accountError: '異常'
       },
       tooltips: {
+        outputTps: '每條有效用量記錄的輸出 Token ÷ 總耗時（含首字等待），再按當前時間、平臺和分組計算分位數。輸出可含推理 Token，不重複相加。P50 為中位數，P5/P10 反映較慢請求；數值越高越快。排除圖片、Live、無有效輸出或耗時的記錄。樣本來自仍保留的使用明細；無樣本或統計暫不可用時顯示 —。',
         totalRequests: '當前時間視窗內的總請求數和Token消耗量。',
         throughputTrend: '當前視窗內的請求/QPS 與 token/TPS 趨勢。',
         switchRateTrend: '近5小時內帳號切換次數 / 請求總數的趨勢（平均切換次數）。',

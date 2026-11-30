@@ -94,6 +94,12 @@ export default {
       schedulableEnabled: '排程已開啟',
       schedulableDisabled: '排程已關閉',
       failedToToggleSchedulable: '切換排程狀態失敗',
+      priorityQuick: {
+        raise: '提高優先順序（數值 -1）',
+        lower: '降低優先順序（數值 +1）',
+        editHint: '點選直接輸入；數值越小越優先',
+        failed: '更新優先順序失敗'
+      },
       groupCountTotal: '共 {count} 個分組',
       columns: {
         name: '名稱',
@@ -176,6 +182,14 @@ export default {
         }
       },
       upstreamBilling: {
+        autoSyncGroup: '自動同步上游分組名稱與備註',
+        autoSyncGroupHint: '成功探測後，上游提供的名稱和描述會覆蓋本地名稱與備註。帳號倍率由單獨的開關控制。',
+        syncGroup: '同步上游分組名稱與備註',
+        saveGroup: '同步並儲存上游分組名稱與備註',
+        groupCredentials: '請填寫上游地址和 API Key。更換地址或代理後需重新輸入金鑰。',
+        groupUnavailable: '上游沒有返回可同步的分組名稱或描述。',
+        groupFailed: '同步上游分組資訊失敗',
+        groupSynced: '帳號名稱與備註已同步',
         trustWarning: '此倍率由上游站點針對當前 API Key 自行宣告。Sub2API 無法驗證該值是否與實際扣費一致；上游站點或中間代理可能返回偽造、過期或被篡改的資料。請結合帳單、餘額變化和實際用量自行核驗。',
         autoProbe: '自動探測上游宣告倍率',
         autoProbeHint: '啟用後按全域性週期重新整理上游宣告倍率；此開關本身不會修改帳號倍率。',
@@ -291,6 +305,8 @@ export default {
       testConnection: '測試連線',
       reAuthorize: '重新授權',
       refreshToken: '重新整理令牌',
+      refreshTokenHint: '系統已在後臺自動重新整理令牌，頻繁手動重新整理可能與自動重新整理相互衝突，導致令牌失效、帳號被暫停',
+      refreshTokenFrequentWarning: '距離上次手動重新整理不足一分鐘：頻繁重新整理可能與後臺自動重新整理衝突，導致令牌失效。如無必要請稍候再試。',
       noAccountsYet: '暫無帳號',
       createFirstAccount: '新增 AI 平臺帳號以開始使用 API 閘道器。',
       tokenRefreshed: 'Token 重新整理成功',
@@ -312,6 +328,7 @@ export default {
         deepseek: 'DeepSeek',
         minimax: 'MiniMax',
         opencode_go: 'OpenCode',
+        typesafe: 'TypeSafe / Jev',
       },
       cnProviders: {
         accountMode: {
@@ -369,12 +386,15 @@ export default {
         },
         protocolRules: {
           title: '模型協議分流',
-          hint: '自適應模式下按模型匹配上游協議。支援精確 ID 或末尾 * 通配（如 grok-*、qwen*）；自上而下第一條命中生效；未命中走 Chat Completions。',
+          hint: '自適應模式下按模型匹配上游協議。支援精確 ID 或末尾 * 通配（如 grok-*、qwen*）；自上而下第一條命中生效。入站協議是模型也支援的協議時同協議直通、不做轉換，否則走所選協議。',
           patternPlaceholder: 'grok-* 或 deepseek-v4-flash',
           add: '新增規則',
           remove: '刪除規則',
           restoreDefaults: '恢復預設',
+          alsoSupports: '也支援',
+          alsoSupportsHint: '以這些協議進來的請求同協議直通，免去協議轉換',
           fallback: '未命中以上規則 → Chat Completions（/v1/chat/completions）',
+          catalogFallback: '未命中以上規則 → 按上游模型列表（/models 的 supported_endpoints）選協議；列表不可用時走 Chat Completions',
         },
         title: 'OpenCode Go 用量',
         panelHint: '上游 OpenCode Go 帳號上報的用量視窗。可手動重新整理，或開啟自動重新整理。',
@@ -399,7 +419,8 @@ export default {
         refreshSuccess: 'OpenCode Go 用量已重新整理',
         refreshFailed: '重新整理 OpenCode Go 用量失敗',
         errors: {
-          OPENCODE_GO_USAGE_REFRESH_RATE_LIMITED: '重新整理過於頻繁，請在 {retry_after_seconds} 秒後重試。'
+          OPENCODE_GO_USAGE_REFRESH_RATE_LIMITED: '重新整理過於頻繁，請在 {retry_after_seconds} 秒後重試。',
+          forbidden: '上游返回 403：可能是訂閱缺失/失效，也可能是 WAF 或訪問策略攔截，請結合網路路徑與 HTTP 狀態排查。'
         }
       },
       types: {
@@ -450,7 +471,7 @@ export default {
       tempUnschedulable: {
         title: '臨時不可排程',
         statusTitle: '臨時不可排程狀態',
-        hint: '當錯誤碼與關鍵詞同時匹配時，帳號會在指定時間內被臨時停用。',
+        hint: '當錯誤碼與關鍵詞同時匹配時，按規則的作用範圍在指定時間內暫停整個帳號，或只冷卻對應模型。',
         notice: '規則按順序匹配，需同時滿足錯誤碼與關鍵詞。',
         addRule: '新增規則',
         ruleOrder: '規則序號',
@@ -466,6 +487,12 @@ export default {
         keywords: '關鍵詞',
         keywordsPlaceholder: '例如 overloaded, too many requests',
         keywordsHint: '多個關鍵詞用逗號分隔，匹配時必須命中其中之一。',
+        scope: '作用範圍',
+        scopeModel: '模型級',
+        scopeModelDesc: '只冷卻本次請求的模型',
+        scopeAccount: '帳戶級',
+        scopeAccountDesc: '暫停整個帳號的排程',
+        scopeHint: '無法識別請求模型時，模型級規則按帳戶級處理。',
         description: '描述',
         descriptionPlaceholder: '可選，便於記憶規則用途',
         rulesInvalid: '請至少填寫一條包含錯誤碼、關鍵詞和時長的規則。',
@@ -502,6 +529,12 @@ export default {
         gemini3Pro: 'G3P',
         gemini3Flash: 'G3F',
         gemini3Image: 'G31FI',
+        antigravityGemini5h: 'G·5h',
+        antigravityGeminiWeekly: 'G·周',
+        antigravityArgon5h: 'A·5h',
+        antigravityArgonWeekly: 'A·周',
+        antigravityOther5h: 'C·5h',
+        antigravityOtherWeekly: 'C·周',
         claude: 'Claude',
         grokRequests: '請求',
         grokTokens: 'Token',
@@ -525,6 +558,10 @@ export default {
         grokLastHeadersSeen: '響應頭 {time}',
         passiveSampled: '被動取樣',
         activeQuery: '查詢',
+        quotaRefreshFailedCached: '重新整理失敗，當前顯示歷史額度，不能確認剩餘額度。',
+        quotaRefreshFailedUnknown: '重新整理失敗，當前額度未知。',
+        quotaObservedAt: '額度取樣時間：',
+        quotaObservationUnknown: '未知（歷史快取）',
         estimatedTotalCost: '預計總費用 ${cost}',
         estimatedTotalCostTooltip: '根據當前視窗費用和使用率估算達到 100% 使用率時的總費用'
       },
@@ -694,10 +731,18 @@ export default {
       claudeConsole: 'Claude Console',
       bedrockLabel: 'AWS Bedrock',
       bedrockDesc: 'SigV4 / API Key',
-      vertexLabel: 'Vertex',
+      vertexLabel: 'Agent Platform (Vertex)',
       vertexDesc: 'Service Account',
-      vertexAnthropicHint: '使用 Google Cloud Service Account JSON 通過 Vertex AI 呼叫 Anthropic Claude。建議配置模型對映，將客戶端 Claude 模型名對映到 Vertex 模型 ID。',
-      vertexGeminiHint: '使用 Google Cloud Service Account JSON 訪問 Vertex AI Gemini。建議將 Vertex 帳號放入獨立分組，避免和 AI Studio/Gemini OAuth 同模型混調。',
+      vertexGeminiDesc: 'Service Account / API Key',
+      vertexAnthropicHint: '使用 Google Cloud Service Account JSON 通過 Agent Platform (Vertex) 呼叫 Anthropic Claude。建議配置模型對映，將客戶端 Claude 模型名對映到 Agent Platform (Vertex) 模型 ID。',
+      vertexGeminiHint: '通過 Agent Platform (Vertex) 呼叫 Gemini，支援 Service Account JSON 或 API Key 認證。建議將此類帳號放入獨立分組，避免和 AI Studio/Gemini OAuth 同模型混調。',
+      vertexAuthMode: '認證方式',
+      vertexAuthModeServiceAccount: 'Service Account JSON',
+      vertexAuthModeApiKey: 'API Key',
+      vertexApiKeyHint: '在 Google Cloud 控制台 Agent Platform 的 API Keys 頁面建立。Google 顯式快取介面不接受 API Key，此類帳號不參與顯式快取與批次生圖；隱式快取正常生效。',
+      vertexApiKeyRequired: '請輸入 API Key',
+      vertexApiKeyProjectIdPlaceholder: '可選',
+      vertexApiKeyProjectIdHint: '留空走 Express mode 全域性端點（不區分 Location）；繫結 Service Account 的標準 API Key 可填寫 Project ID，按 Project ID + Location 訪問。',
       vertexSaJsonLabel: 'Service Account JSON',
       vertexSaJsonLoaded: '已讀取 Service Account JSON',
       vertexSaJsonDrop: '拖入 Service Account JSON',
@@ -707,8 +752,8 @@ export default {
       vertexSaJsonUploadHint: '上傳或拖入 JSON 後會自動讀取 project_id，金鑰內容僅用於建立帳號提交。',
       vertexSaJsonEditHint: 'Service Account JSON 不在編輯頁顯示；需要更換 JSON 時請刪除帳號後重新建立。',
       vertexProjectIdPlaceholder: '從 JSON 自動讀取',
-      vertexLocationHint: '不同 Vertex 模型可用 location 可能不同，這裡選擇帳號預設 endpoint location。',
-      vertexLocationRequired: '請填寫 Vertex location',
+      vertexLocationHint: '不同模型可用 location 可能不同，這裡選擇帳號預設 endpoint location。',
+      vertexLocationRequired: '請選擇 Location',
       vertexSaJsonMissingFields: 'Service Account JSON 缺少 project_id、client_email 或 private_key',
       vertexSaJsonMissingProjectId: 'Service Account JSON 缺少 project_id',
       vertexSaJsonMissingClientEmail: 'Service Account JSON 缺少 client_email',
@@ -737,6 +782,9 @@ export default {
         oauthPassthrough: '自動透傳（僅替換認證）',
         oauthPassthroughDesc:
           '開啟後，該 OpenAI 帳號將自動透傳請求與響應，僅替換認證並保留計費/併發/審計及必要安全過濾；如遇相容性問題可隨時關閉回滾。',
+        passthroughModelFilter: '透傳時按帳號模型篩選',
+        passthroughModelFilterDesc:
+          '使用帳號模型白名單與對映的來源模型名篩選候選帳號，對映目標不會改寫透傳請求的模型名。列表為空時允許所有模型。預設關閉。',
         flattenNamespaces: '攤平 Codex namespace 工具（相容）',
         flattenNamespacesDesc:
           '預設關閉：/responses 上的 namespace 工具宣告原樣轉發，這正是 ChatGPT Codex 後端期望的形態。僅當該 OAuth 帳號指向不認識 namespace 的相容上游時才開啟——攤平會把工具改名為 namespace__tool，使按 functions.<名稱空間>.<工具> 定址的模型（如 gpt-5.6 多智慧體）無法呼叫。壓縮（compact）請求不受該開關影響，始終攤平。',
@@ -774,6 +822,10 @@ export default {
         imagesUrlToB64Json: '生圖結果 URL 轉 base64',
         imagesUrlToB64JsonDesc:
           '僅對 OpenAI API Key 的 Images 非流式響應生效。上游返回的圖片缺少 b64_json 但帶 url 時，閘道器下載該 url 並以 base64 回填 b64_json（url 保留），相容按官方介面實現的客戶端；下載失敗則原樣返回。',
+        imageSizeTiers: '生圖尺寸檔位',
+        imageSizeTiersDesc:
+          '限制本帳號承接的生圖尺寸檔位，檔位與計費一致：最長邊 ≤1024 為 1K，≤2048 為 2K，更大為 4K（2560x1440 屬於 4K）。指定了尺寸的請求只會排程到允許該檔位的帳號；未傳尺寸或 auto 的請求優先排程到不限檔位的帳號，沒有時依次選允許 4K、2K、1K 的帳號。全選即不限，對 Images 介面與 Responses 生圖工具生效。',
+        imageSizeTiersAtLeastOne: '至少保留一個檔位',
         endpointCapabilities: '端點能力',
         endpointCapabilitiesDesc:
           '用於排程篩選。文本端點會跟隨上方 Responses API 支援顯示為 Responses、Chat Completions 或自動模式；Embeddings 獨立控制 /v1/embeddings。',
@@ -833,7 +885,7 @@ export default {
         testMode: '測試模式',
         testModeDefault: '常規請求',
         testModeCompact: 'Compact 探測',
-        modelRestrictionDisabledByPassthrough: '已開啟自動透傳：模型白名單/對映不會生效。',
+        modelRestrictionDisabledByPassthrough: '自動透傳預設忽略模型限制；開啟“透傳時按帳號模型篩選”後，模型限制僅用於篩選候選帳號。',
       },
       grok: {
         baseUrlHint: 'Grok OAuth 帳號會轉發到官方 xAI API Base URL。',
@@ -933,6 +985,7 @@ export default {
       enterCustomModelName: '輸入自定義模型名稱',
       addModel: '填入',
       modelExists: '該模型已存在',
+      modelWildcardNotSupported: '模型白名單不支援萬用字元，請輸入完整的模型名稱。',
       modelMappingConflict: '該模型已配置對映 {from} → {to}，請在模型對映中修改或刪除後再新增白名單模型',
       modelCount: '{count} 個模型',
       poolMode: '池模式',
@@ -943,9 +996,16 @@ export default {
       poolModeRetryCountHint: '僅在池模式下生效。0 表示不原地重試；預設 {default}，最大 {max}。',
       poolModeRetryStatusCodes: '同帳號重試狀態碼',
       poolModeRetryStatusCodesHint: '僅在池模式下生效。以英文逗號分隔的 HTTP 狀態碼（100-599），命中時觸發同帳號重試。留空使用預設值（{default}）。',
+      explicitCacheUpstream: '上游支援顯式快取',
+      explicitCacheUpstreamHint: '僅當上遊是已支援顯式快取的本系統時開啟',
+      explicitCacheUpstreamInfo:
+        '開啟後該帳號可建立 Gemini 顯式快取（cachedContents）：快取只在本帳號上使用，失敗不換號。上游必須保證快取只發往建立它的帳號；號池類閘道器或未支援顯式快取的上游開啟後，快取會時有時無。',
+      explicitCacheUpstreamMaxTTL: '上游快取有效期上限（秒）',
+      explicitCacheUpstreamMaxTTLHint: '填寫上游閘道器允許的最長有效期，超出的請求不會發往該帳號；留空沿用本站上限。',
       customErrorCodes: '自定義錯誤碼',
       customErrorCodesHint: '僅對選中的錯誤碼停止排程',
-      customErrorCodesWarning: '僅選中的錯誤碼會停止排程，其他錯誤將返回 500。',
+      customErrorCodesWarning:
+        '自定義錯誤碼僅用於篩選常規的帳號錯誤處理（如停止排程、限流標記），不決定請求是否重試或切換帳號。未選中的錯誤仍可能觸發重試或切換帳號，最終返回給客戶端的狀態碼取決於閘道器路徑和錯誤透傳規則，並非統一返回 500。列表為空時不做篩選。',
       customErrorCodes429Warning:
         '429 已有內建的限流處理機制。新增到自定義錯誤碼後，將直接停止排程而非臨時限流。確定要新增嗎？',
       customErrorCodes529Warning:
@@ -978,7 +1038,83 @@ export default {
         blockedName: '該請求頭不允許覆寫（認證頭與連線控制頭由系統管理）',
         duplicateName: '存在重複的請求頭名稱（匹配不區分大小寫）',
         invalidValue: '請求頭值不合法（不允許控制字元，長度不超過 8192）',
-        tooManyEntries: '請求頭覆寫條目過多（最多 64 條）'
+        tooManyEntries: '請求頭覆寫條目過多（最多 64 條）',
+        invalidVariable: '變數寫法不正確：請從下方「身份上報變數」中選擇，不支援其它變數名',
+        variableNotAllowed: 'OAuth 帳號不支援身份上報變數，請刪除該行或改為固定值',
+        removeRow: '刪除該請求頭',
+        previewLabel: '傳送示例',
+        variablesTitle: '身份上報變數',
+        variablesHint: '把閘道器內的使用者身份隨請求頭報給上游，方便逐層定位到具體使用者。游標在某個值輸入框內時點選變數會插入到游標處，否則新增一行。',
+        variablesUnavailable: 'OAuth 帳號不支援身份上報變數：訂閱上游不會收到閘道器內的使用者身份，這裡只能填寫固定值。',
+        variables: {
+          user_id: { label: '使用者 ID', desc: '發起請求的閘道器使用者' },
+          api_key_id: { label: 'API Key ID', desc: '本次請求使用的 Key，同一使用者多把 Key 時可區分' },
+          group_id: { label: '分組 ID', desc: 'Key 繫結的分組；未繫結分組時該請求頭不傳送' },
+          request_id: { label: '請求 ID', desc: '與錯誤記錄裡的「請求 ID」一致，可直接對帳；字母數字和 . _ - 以外的字元會替換為下劃線' }
+        },
+        variableNotes: {
+          unresolved: '取不到值時（測試連線、模型同步等沒有使用者的後臺請求）整條請求頭不傳送，也不會沿用客戶端自帶的同名頭。',
+          apiKeyOnly: '僅對 API Key 帳號生效，OAuth 帳號永遠不會上報。',
+          websocket: 'OpenAI WebSocket 模式下握手頭按連線傳送：含請求 ID 的請求頭不傳送，不同上報身份的請求不會共用上游連線。'
+        }
+      },
+      grokModelDiagnostics: {
+        title: '模型目錄診斷',
+        configuredModels: '本地配置',
+        upstreamModels: '上游目錄',
+        lastSuccess: '最後成功',
+        lastAttempt: '最近嘗試',
+        fresh: '當前有效',
+        stale: '歷史目錄',
+        unknown: '未知',
+        sourceChanged: '來源已變更',
+        notListed: '未在該帳號此端點的當前目錄中發現',
+        unverifiable: '無法逐項核驗',
+        outOfScope: '不在此文本目錄範圍內',
+        compatibilityNotice: '請求不會被阻斷',
+        configuredFallback: '未獲得即時上游目錄，已保留現有配置，不會把回退模型追加到表單。',
+        savedConfigOnly: '診斷基於已儲存配置，請儲存後重新同步',
+        refreshFailed: '無法獲取最新狀態',
+        syncSavedConfig: '同步已儲存配置的上游目錄',
+        catalogTitle: '上游模型目錄',
+        syncCatalog: '同步目錄',
+        details: '目錄詳情',
+        viewDifferences: '檢視差異',
+        hideDifferences: '收起差異',
+        missingSummary: '{count} 個對映目標未在當前目錄中發現',
+        summaryNotice: '僅作提醒，不會阻斷請求或刪除對映。',
+        modelCount: '{count} 個模型',
+        historicalModelCount: '{count} 個歷史模型',
+        lastSuccessRelative: '上次成功：{time}',
+        source: '目錄來源',
+        historicalSource: '歷史目錄來源',
+        historicalModels: '歷史目錄',
+        savedMappings: '已儲存配置核對',
+        currentListed: '當前目錄中已發現',
+        historicalComparison: '歷史記錄，需重新同步後核驗',
+        syncFailed: '同步失敗',
+        attemptSuccess: '同步成功',
+        attemptFallback: '使用已配置模型補充能力',
+        attemptUnknown: '狀態未知',
+        attemptUnavailable: '同步未成功，請稍後重試',
+        previousCatalogValid: '上次成功的目錄仍在有效期內。',
+        staleNotice: '目錄已過期，重新同步後再比較對映。',
+        changedNotice: '來源已變更，請重新同步。',
+        unknownNotice: '暫無可信目錄，不能判斷當前對映差異。',
+        fallbackNotice: '本次未獲得即時目錄，僅用已配置模型補充能力資訊。',
+        savedConfigHint: '診斷基於已儲存配置。當前修改尚未儲存，儲存後請重新同步。',
+        requestColumn: '請求模型',
+        targetColumn: '轉發至',
+        mappingFromAria: '第 {index} 項請求模型',
+        mappingTargetAria: '第 {index} 項轉發目標',
+        removeMappingAria: '移除第 {index} 項對映',
+        errorConfiguration: '上游配置不可用',
+        errorHTTP: '上游請求失敗',
+        errorTransport: '連線上游失敗',
+        errorInvalidResponse: '無法識別返回的目錄',
+        errorEmptyCatalog: '未獲得有效模型目錄',
+        errorTooLarge: '目錄超過讀取上限',
+        errorPersistence: '目錄儲存失敗'
       },
       grokCustomBaseUrl: {
         title: '自定義上游地址',
@@ -1039,7 +1175,33 @@ export default {
 	    expiresAtFull: '重置次數到期時間：{time}',
 	    clears: '可清除視窗：{windows}',
 	    notUsableNow: '暫不可用',
-	    requiresLimit: '需達到限額後才能使用'
+	    requiresLimit: '需達到限額後才能使用',
+	    reset: '重置',
+	    resetTooltipNeedQuery: '請先點「次數」查詢；查詢到可用的重置後才能使用',
+	    resetTooltipNone: '當前沒有可立即使用的重置',
+	    resetTooltipReady: '消耗 1 次重置，清除限額視窗（需確認）',
+	    confirmTitle: '確認使用 Claude 重置',
+	    confirmMessage: '將消耗 1 次重置次數，立即恢復 {windows} 視窗，剩餘 {count} 次。此操作不可撤銷，確定繼續嗎？',
+	    windows: {
+	      fiveHour: '5h',
+	      sevenDay: '7d',
+	      sevenDayOverage: '7d 超額'
+	    },
+	    outcome: {
+	      reset: '重置成功，已清除：{windows}',
+	      alreadyUsed: '該重置已被使用，正在重新整理確認',
+	      cooldown: '重置處於冷卻中，請稍後再試',
+	      cooldownUntil: '重置處於冷卻中，冷卻至 {time}',
+	      notLimited: '當前未達到限額，無需重置，未消耗次數',
+	      ineligible: '此帳號當前不可使用重置',
+	      unknown: '結果未確認，已阻止再次兌換，請稍後查詢',
+	      unavailable: '重置服務暫時不可用，未確認消耗，請稍後再試',
+	      inProgress: '該重置請求仍在處理中，請稍後查詢結果',
+	      retryBackoff: '該重置請求剛剛失敗，請稍後再試',
+	      busy: '另一個重置正在進行中，請稍後再試',
+	      notAvailable: '當前沒有可立即使用的重置，未消耗次數',
+	      failed: '重置請求失敗'
+	    }
 	  },
       autoResetCredit: {
 	    title: '自動使用重置卡',
@@ -1459,7 +1621,7 @@ export default {
         modelPassthrough: 'Gemini 直接轉發模型',
         modelPassthroughDesc: '所有模型請求將直接轉發至 Gemini API，不進行模型限制或對映。',
         baseUrlHint: '留空使用官方 Gemini API',
-        apiKeyHint: '您的 Gemini API Key（以 AIza 開頭）',
+        apiKeyHint: 'AI Studio 新建的 Key 以 AQ. 開頭（舊版以 AIza 開頭）；第三方上游填寫其提供的 Key',
         tier: {
           label: '帳號等級',
           hint: '提示：系統會優先嚐試自動識別帳號等級；若自動識別不可用或失敗，則使用你選擇的等級作為回退（本地模擬配額）。',
@@ -1482,8 +1644,8 @@ export default {
         accountType: {
           oauthTitle: 'OAuth 授權（Gemini）',
           oauthDesc: '使用 Google 帳號授權，並選擇 OAuth 子型別。',
-          apiKeyTitle: 'API 金鑰（AI Studio）',
-          apiKeyDesc: '最快接入方式，使用 AIza API Key。',
+          apiKeyTitle: 'API 金鑰',
+          apiKeyDesc: 'AI Studio 官方 Key，或相容 Gemini 協議的第三方上游。',
           apiKeyNote: '適合輕量測試。免費層限流嚴格，資料可能用於訓練。',
           apiKeyLink: '獲取 API Key',
           quotaLink: '配額說明'
@@ -1543,7 +1705,7 @@ export default {
           docs: {
             codeAssist: 'Code Assist 配額',
             aiStudio: 'AI Studio 定價',
-            vertex: 'Vertex AI 配額'
+            vertex: 'Agent Platform (Vertex) 配額'
           },
           simulatedNote: '本地模擬配額，僅供參考',
           rows: {
@@ -1675,6 +1837,8 @@ export default {
         todayRequests: '今日請求',
         todayTokens: '今日 Token',
         todayCost: '今日費用',
+        upstreamErrors: '上游錯誤',
+        totalUpstreamErrors: '30天上游錯誤',
         usageTrend: '30天費用與請求趨勢',
         noData: '該帳號暫無使用資料'
       }
